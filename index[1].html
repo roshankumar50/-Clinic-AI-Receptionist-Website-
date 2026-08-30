@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CarePoint Clinic | AI Receptionist</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">✚</span><span>CarePoint Clinic</span></div>
+  <nav>
+    <a href="#services">Services</a><a href="#hours">Hours</a><a href="#faq">FAQs</a>
+    <a class="nav-btn" href="#appointment">Book appointment</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">FRIENDLY CARE • SMART BOOKING</div>
+    <h1>Your health,<br><span>our priority.</span></h1>
+    <p>Ask questions, explore our services, or book a clinic appointment with our friendly AI receptionist.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#appointment">Book an appointment</a>
+      <button class="btn secondary" id="openChat">Chat with receptionist</button>
+    </div>
+    <div class="trust"><span>✓ Professional care</span><span>✓ Easy scheduling</span><span>✓ Patient-first</span></div>
+  </div>
+  <div class="hero-card">
+    <div class="card-top"><span class="status-dot"></span> AI Receptionist <span class="online">Online</span></div>
+    <div class="bubble agent">Hello! 👋 I can answer questions about our clinic and help you book an appointment.</div>
+    <div class="bubble user">I'd like to book a general consultation.</div>
+    <div class="bubble agent">Absolutely. Let's get you scheduled. What's your full name?</div>
+    <button class="mini-chat" id="openChat2">Start a conversation →</button>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="section-head"><div><div class="eyebrow">OUR SERVICES</div><h2>Care for every stage.</h2></div><p>Replace these sample services with your clinic's actual offerings.</p></div>
+  <div class="grid cards">
+    <article><div class="icon">🩺</div><h3>General Consultation</h3><p>Routine consultations and evaluation for common health concerns.</p></article>
+    <article><div class="icon">❤️</div><h3>Preventive Care</h3><p>Health checks, screenings and wellness-focused consultations.</p></article>
+    <article><div class="icon">💉</div><h3>Vaccination</h3><p>Vaccination services based on clinic availability and eligibility.</p></article>
+    <article><div class="icon">🧪</div><h3>Diagnostic Services</h3><p>Selected tests and diagnostic support through our clinic.</p></article>
+  </div>
+</section>
+
+<section id="hours" class="section split">
+  <div><div class="eyebrow">WHEN WE'RE OPEN</div><h2>Clinic hours</h2><p>Our reception team can also help you find an appointment slot.</p></div>
+  <div class="hours">
+    <div><span>Monday – Friday</span><strong>9:00 AM – 6:00 PM</strong></div>
+    <div><span>Saturday</span><strong>9:00 AM – 2:00 PM</strong></div>
+    <div><span>Sunday</span><strong>Closed</strong></div>
+  </div>
+</section>
+
+<section id="faq" class="section">
+  <div class="section-head"><div><div class="eyebrow">FAQ</div><h2>Common questions</h2></div></div>
+  <div class="faq-list">
+    <details open><summary>How do I book an appointment?</summary><p>Use the booking form below or chat with our AI receptionist. Your appointment is only confirmed after the date and time are verified and confirmed.</p></details>
+    <details><summary>Can I reschedule my appointment?</summary><p>Yes. Contact the clinic or use the configured scheduling system to request a new time.</p></details>
+    <details><summary>What information do I need to provide?</summary><p>For this demo, we collect your name, phone number, email, preferred service, date and time.</p></details>
+    <details><summary>Can the AI receptionist give medical advice?</summary><p>No. It provides clinic information and scheduling assistance. It should not diagnose conditions or prescribe treatment.</p></details>
+  </div>
+</section>
+
+<section id="appointment" class="section booking-section">
+  <div class="booking-intro"><div class="eyebrow">APPOINTMENTS</div><h2>Book your visit.</h2><p>Fill in your details. The production version can connect this form to Google Calendar.</p></div>
+  <form id="appointmentForm" class="booking-form">
+    <label>Full name<input name="name" required placeholder="Your full name"></label>
+    <label>Phone<input name="phone" required type="tel" placeholder="+91 98765 43210"></label>
+    <label>Email<input name="email" required type="email" placeholder="you@example.com"></label>
+    <label>Service<select name="service"><option>General Consultation</option><option>Preventive Care</option><option>Vaccination</option><option>Diagnostic Services</option></select></label>
+    <div class="form-row"><label>Date<input name="date" required type="date"></label><label>Time<input name="time" required type="time"></label></div>
+    <button class="btn primary full" type="submit">Request appointment</button>
+    <p id="formMessage" class="form-message"></p>
+  </form>
+</section>
+</main>
+
+<footer><div class="brand"><span class="logo">✚</span> CarePoint Clinic</div><p>123 Wellness Avenue • Your City • +91 00000 00000</p></footer>
+
+<div class="chat-overlay" id="chatOverlay" aria-hidden="true">
+  <div class="chat-window">
+    <div class="chat-head"><div><strong>CarePoint AI Receptionist</strong><small>Friendly clinic assistant</small></div><button id="closeChat">×</button></div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="quick"><button data-q="What services do you offer?">Services</button><button data-q="What are your working hours?">Working hours</button><button data-q="I want to book an appointment.">Book appointment</button></div>
+    <form id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Type your question..." required><button>Send</button></form>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
